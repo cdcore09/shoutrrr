@@ -1,6 +1,32 @@
 import { env, exports } from "cloudflare:workers";
 import { expect, it } from "vite-plus/test";
-import { forwardRequest, nextAlarm, origin } from "../src/lifecycle.ts";
+import { consentResponse, forwardRequest, nextAlarm, origin } from "../src/lifecycle.ts";
+
+const consentRequest = (path: string, redirect: string) =>
+	new Request(origin + path + "?" + new URLSearchParams({ redirect_uri: redirect }));
+
+it("permits only the current Codex callback port on the consent page", () => {
+	const policy = "default-src 'self'; form-action 'self' https:; object-src 'none'";
+	const reply = new Response("consent", {
+		headers: { "content-type": "text/html", "content-security-policy": policy },
+	});
+	const callback = "http://127.0.0.1:54321/callback/example";
+	for (const invalid of [
+		"http://example.com:54321/callback",
+		"http://127.0.0.1:54321/admin",
+		"http://127.0.0.1:80/callback",
+	]) {
+		expect(consentResponse(consentRequest("/oauth/authorize", invalid), reply)).toBe(reply);
+	}
+	expect(consentResponse(consentRequest("/login", callback), reply)).toBe(reply);
+	expect(
+		consentResponse(consentRequest("/oauth/authorize", callback), reply).headers.get(
+			"content-security-policy",
+		),
+	).toBe(
+		"default-src 'self'; form-action 'self' https: http://127.0.0.1:54321; object-src 'none'",
+	);
+});
 
 it("wakes before scheduled posts and revisits overdue jobs without spinning", () => {
 	expect(nextAlarm(0, 600_000)).toBe(555_000);

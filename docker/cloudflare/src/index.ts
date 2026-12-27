@@ -1,5 +1,12 @@
 import { DurableObject } from "cloudflare:workers";
-import { forwardRequest, interactiveMs, maintenanceMs, nextAlarm, origin } from "./lifecycle.ts";
+import {
+	consentResponse,
+	forwardRequest,
+	interactiveMs,
+	maintenanceMs,
+	nextAlarm,
+	origin,
+} from "./lifecycle.ts";
 
 const port = 8080;
 const setupCookie = "__Host-publisher-setup";
@@ -194,7 +201,7 @@ export class Publisher extends DurableObject<Env> {
 				await this.refreshSchedule();
 			}
 		}
-		return response;
+		return consentResponse(request, response);
 	}
 }
 

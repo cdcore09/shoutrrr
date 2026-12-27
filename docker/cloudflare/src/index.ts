@@ -91,9 +91,11 @@ export class Publisher extends DurableObject<Env> {
 	}
 
 	private async refreshSchedule() {
-		const proc = await this.runtime.exec(["php", "-r", inspectSchedule], {
+		const proc = await this.runtime.exec(["/usr/local/bin/php", "-r", inspectSchedule], {
 			cwd: "/var/www/html",
 			user: "www-data",
+			// Cloudflare exec processes do not inherit the container's environment.
+			env: this.environment(),
 			signal: AbortSignal.timeout(15_000),
 		});
 		const output = await proc.output();
@@ -148,6 +150,11 @@ export class Publisher extends DurableObject<Env> {
 			if (!this.env.SETUP_KEY || key !== this.env.SETUP_KEY) {
 				return new Response(null, { status: 403 });
 			}
+			// Recheck the database if the initial registration's background task failed.
+			await this.tick();
+			if (await this.ctx.storage.get<boolean>("claimed")) {
+				return Response.redirect(origin + "/login", 303);
+			}
 			return new Response(null, {
 				status: 303,
 				headers: {
@@ -181,7 +188,11 @@ export class Publisher extends DurableObject<Env> {
 		const response = await this.runtime.getTcpPort(port).fetch(forwarded);
 		if (request.method !== "GET" && request.method !== "HEAD") {
 			// A write may schedule a post earlier than the current alarm.
-			this.ctx.waitUntil(this.refreshSchedule());
+			if (claimed) {
+				this.ctx.waitUntil(this.refreshSchedule());
+			} else {
+				await this.refreshSchedule();
+			}
 		}
 		return response;
 	}

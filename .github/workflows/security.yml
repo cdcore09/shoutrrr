@@ -5,6 +5,7 @@ on:
     branches:
       - develop
       - dev
+      - cordero
       - main
       - master
       - workos
@@ -12,6 +13,7 @@ on:
     branches:
       - develop
       - dev
+      - cordero
       - main
       - master
       - workos

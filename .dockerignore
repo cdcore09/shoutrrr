@@ -38,3 +38,12 @@ docs
 
 # Worker tooling runs on the deployment host only.
 docker/cloudflare
+
+# Keep local development tools and project memory out of production images.
+.pixi
+.devcontainer
+knowledge
+pixi.toml
+pixi.lock
+.pre-commit-config.yaml
+.secrets.baseline

@@ -21,6 +21,19 @@ Write once, publish everywhere. Schedule posts to X, Bluesky, LinkedIn, Facebook
 
 </div>
 
+## Cloudflare fork
+
+The `cordero` branch of [cdcore09/shoutrrr](https://github.com/cdcore09/shoutrrr)
+adds an on-demand [Cloudflare Worker and container](docker/cloudflare/) to
+Shoutrrr 1.6.0. The deployment uses PostgreSQL for persistent state and private
+R2 storage for media. The upstream self-hosting instructions follow below.
+
+Start with [project memory](knowledge/index.md) for deployment decisions and
+OAuth troubleshooting. See [CONTRIBUTING.md](CONTRIBUTING.md) for Pixi, OKF,
+pre-commit, and the development container. Shoutrrr retains its
+[Apache license](LICENSE). The development scaffolding adapted from
+`cdcore09/project-template` at `4298e70` retains its [BSD notice](LICENSE.project-template).
+
 ## What is Shoutrrr?
 
 Shoutrrr is a social media scheduling tool you run yourself. Connect your accounts, draft a post once, and send it to every network at the same time — or queue it to go out on a recurring schedule. No monthly seat fees, no third party holding your tokens or your data.

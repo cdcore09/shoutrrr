@@ -9,7 +9,7 @@ body:
         > [!IMPORTANT]
         > **Please make sure you use the latest version of Shoutrrr before you submit an issue. The bug may already be fixed in a recent update.** (If the issue is on the latest version and was not in an earlier version, please tell us.)
         >
-        > If you plan to submit a fix, branch from `main` and target `main` with your pull request.
+        > If you plan to submit a fix, branch from `cordero` and target `cordero` with your pull request.
 
   - type: textarea
     attributes:

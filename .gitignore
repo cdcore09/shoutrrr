@@ -42,3 +42,10 @@ frankenphp-worker.php
 # Per-task scratchpad, not tracked
 /.ai/todo.md
 /.ai/plans/
+
+# pixi environments
+.pixi/*
+!.pixi/config.toml
+
+# MacOS
+.DS_Store

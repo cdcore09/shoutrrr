@@ -1,0 +1,74 @@
+exclude: |
+  (?x)^(
+    pixi.lock|\.secrets\.baseline
+  )$
+
+ci:
+  autoupdate_commit_msg: "chore: update pre-commit hooks"
+  autofix_commit_msg: "style: pre-commit fixes"
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: "v4.6.0"
+    hooks:
+      - id: check-added-large-files
+      - id: check-case-conflict
+      - id: check-merge-conflict
+      - id: check-symlinks
+      - id: check-yaml
+      - id: debug-statements
+      - id: end-of-file-fixer
+        files: &scaffold |
+          (?x)^(
+            \.agents/(rules/|skills/(clean-branches|commit|create-issue|create-pr|docs|merge-pr|okf-memory|push|release)/)|
+            \.devcontainer/|knowledge/|
+            \.github/(ISSUE_TEMPLATE/(documentation|performance_issue)\.yml|pull_request_template\.md|
+            release\.yml|workflows/(copilot-setup-steps|zizmor)\.yml)|
+            \.pre-commit-config\.yaml|CODE_OF_CONDUCT\.md|CONTRIBUTING\.md|LICENSE\.project-template|pixi\.toml
+          )
+      - id: mixed-line-ending
+        files: *scaffold
+      - id: trailing-whitespace
+        files: *scaffold
+
+  - repo: https://github.com/pre-commit/mirrors-prettier
+    rev: "v3.1.0"
+    hooks:
+      - id: prettier
+        files: *scaffold
+        types_or: [yaml, markdown, html, css, scss, javascript, json]
+        args: [--prose-wrap=always]
+        exclude: ^knowledge/ # okf owns this format; prettier folds frontmatter
+
+  - repo: https://github.com/codespell-project/codespell
+    rev: "v2.3.0"
+    hooks:
+      - id: codespell
+        files: *scaffold
+
+  - repo: local
+    hooks:
+      - id: okf-validate
+        name: Validate OKF links and source paths
+        language: system
+        entry: pixi run okf validate --strict --drift
+        pass_filenames: false
+        always_run: true
+      - id: disallow-caps
+        files: *scaffold
+        name: Disallow improper capitalization
+        language: pygrep
+        entry: Github
+        exclude: .pre-commit-config.yaml
+
+  - repo: https://github.com/python-jsonschema/check-jsonschema
+    rev: "0.28.4"
+    hooks:
+      - id: check-dependabot
+      - id: check-github-workflows
+
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: "v1.5.0"
+    hooks:
+      - id: detect-secrets
+        args: ["--baseline", ".secrets.baseline"]

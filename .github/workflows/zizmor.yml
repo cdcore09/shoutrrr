@@ -1,0 +1,38 @@
+name: Workflow security lint
+
+on:
+  pull_request:
+    branches: [cordero]
+    paths:
+      - ".github/workflows/**"
+  push:
+    branches: [cordero]
+    paths:
+      - ".github/workflows/**"
+
+permissions: {}
+
+jobs:
+  zizmor:
+    name: zizmor
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run zizmor
+        uses: zizmorcore/zizmor-action@b1d7e1fb5de872772f31590499237e7cce841e8e # v0.5.3
+        # Report-only: findings show as PR annotations without failing the job.
+        # Remove continue-on-error to enforce once findings are resolved.
+        continue-on-error: true
+        with:
+          inputs: .github/workflows/
+          min-severity: medium
+          # Annotations mode avoids needing GitHub Code Security on private repos.
+          advanced-security: false
+          annotations: true

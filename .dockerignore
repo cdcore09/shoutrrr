@@ -35,3 +35,6 @@ docs
 .codex
 .cursor
 .claude
+
+# Worker tooling runs on the deployment host only.
+docker/cloudflare

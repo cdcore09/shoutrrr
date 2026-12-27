@@ -3,7 +3,7 @@ type: Decision
 title: Keep the deployment lineage and upstream branch separate
 description: Use cordero as the fork integration branch while preserving main and the original deploy/cloudflare history.
 tags: [git, template, okf, fork, pixi]
-generated: { by: "codex:gpt-6", at: "2026-12-27T21:31:14Z" }
+generated: { by: "codex:gpt-6", at: "2026-12-27T21:36:08Z" }
 status: stable
 governance: context
 code_refs: [AGENTS.md, CLAUDE.md, pixi.toml, .pre-commit-config.yaml, .github/workflows/tests.yml]
@@ -19,3 +19,4 @@ This is a public fork. Keep personal memory, account identifiers, authorization 
 
 # Related Concepts
 - [Shoutrrr operator guide](../start-here.md): Maps the operational topics and the original verification boundary.
+- [Root Oxlint needs both Bun workspaces](../bugs/clean-checkout-lint.md): Both Bun workspaces must be installed for fork CI.

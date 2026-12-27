@@ -12,10 +12,11 @@ approachable and respectable.
 Base changes on `cdcore09/shoutrrr:cordero`. Keep upstream changes separate. Use
 `pixi install --locked` to set up repository tools. See the
 [application setup](README.md#development) for PHP and JavaScript dependencies.
-Run `composer ci:check` for the app. For the Cloudflare Worker, install with
-`bun install --frozen-lockfile` in `docker/cloudflare` and run `bun run check`
-and `bun run test --run`. The cold-start integration test needs Docker and
-disposable SQLite test settings. Keep production settings out of test files.
+Before running `composer ci:check`, run `bun install --frozen-lockfile` in both
+the root and `docker/cloudflare`. Oxlint reads both TypeScript configurations.
+In `docker/cloudflare`, run `bun run check` and `bun run test --run`. The
+cold-start integration test needs Docker and disposable SQLite test settings.
+Keep production settings out of test files.
 
 Search project memory with `pixi run okf search "deployment"`. Record reusable
 decisions with the [OKF skill](.agents/skills/okf-memory/SKILL.md), then run

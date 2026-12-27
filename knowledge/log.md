@@ -1,4 +1,5 @@
 ## 2026-12-27
+* **Update**: Updated concept `bugs/clean-checkout-lint.md`.
 * **Update**: Linked `bugs/clean-checkout-lint.md` to `facts/deployment-checklist.md` (Run the separate Worker checks before deployment.).
 * **Update**: Linked `decisions/fork-maintenance.md` to `bugs/clean-checkout-lint.md` (Both Bun workspaces must be installed for fork CI.).
 * **Creation**: Documented concept `bugs/clean-checkout-lint.md` (Root Oxlint needs both Bun workspaces).

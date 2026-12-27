@@ -27,6 +27,7 @@ export default defineConfig({
 		env: {
 			APP: bindings.durableObject({ worker: "shoutrrr", exportName: "Publisher" }),
 			APP_ENV_JSON: bindings.secret(),
+			PASSPORT_PRIVATE_KEY: bindings.secret(),
 			SETUP_KEY: bindings.secret(),
 		},
 		exports: { Publisher: exports.durableObject({ storage: "sqlite", container: app }) },

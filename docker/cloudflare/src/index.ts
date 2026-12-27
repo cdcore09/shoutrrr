@@ -38,6 +38,9 @@ export class Publisher extends DurableObject<Env> {
 			}
 			values[key] = value;
 		}
+		if (this.env.PASSPORT_PRIVATE_KEY) {
+			values.PASSPORT_PRIVATE_KEY = this.env.PASSPORT_PRIVATE_KEY;
+		}
 		return values;
 	}
 

@@ -10,6 +10,7 @@ use App\Enums\MetricsStatus;
 use App\Enums\Platform;
 use App\Events\ConnectedAccountNeedsAttention;
 use App\Notifications\AccountNeedsAttentionNotification;
+use App\Services\Publishing\BufferXPublisher;
 use Carbon\CarbonImmutable;
 use Database\Factories\ConnectedAccountFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -244,6 +245,7 @@ class ConnectedAccount extends Model
     public function canReceiveDirectMessages(): bool
     {
         return $this->platform->supportsDirectMessages()
+            && ! ($this->platform === Platform::X && BufferXPublisher::enabled())
             && ! ($this->platform === Platform::Bluesky && $this->auth_method === 'oauth')
             && (bool) ($this->capabilities['dm_enabled'] ?? false);
     }
@@ -270,6 +272,7 @@ class ConnectedAccount extends Model
     public function autoRepostEnabled(): bool
     {
         return $this->platform->supportsRepost()
+            && ! ($this->platform === Platform::X && BufferXPublisher::enabled())
             && (bool) ($this->capabilities['auto_repost']['enabled'] ?? false);
     }
 

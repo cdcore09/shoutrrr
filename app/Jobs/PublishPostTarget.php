@@ -21,6 +21,7 @@ use App\Notifications\PostPublishedNotification;
 use App\Notifications\PublishFailedNotification;
 use App\Services\Billing\WorkspaceSubscriptionGate;
 use App\Services\Publishing\BackoffSchedule;
+use App\Services\Publishing\BufferXPublisher;
 use App\Services\Publishing\PostStatusRollup;
 use App\Services\Publishing\PublishConnectorRegistry;
 use App\Services\Publishing\SegmentMediaResolver;
@@ -152,6 +153,9 @@ class PublishPostTarget implements ShouldQueue
                     ? 'Monthly X API budget exceeded. Upgrade or wait for the next billing period.'
                     : 'Monthly X publishing quota exceeded. Upgrade or wait for the next billing period.',
             );
+        } elseif (BufferXPublisher::handles($target)) {
+            // Buffer owns its OAuth grant. Never refresh or forward the direct X token here.
+            $result = app(BufferXPublisher::class)->publish($this->context($target, []));
         } elseif ($account->status === ConnectedAccountStatus::NeedsAttention) {
             $result = PublishResult::failure(
                 ErrorKind::AuthExpired,

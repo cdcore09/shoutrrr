@@ -9,6 +9,7 @@ use App\Enums\Platform;
 use App\Enums\WebhookEvent;
 use App\Models\InstanceSetting;
 use App\Models\User;
+use App\Services\Publishing\BufferXPublisher;
 use Illuminate\Support\Facades\Cache;
 
 class InstanceSettings
@@ -311,6 +312,13 @@ class InstanceSettings
     private function platformEnabledValues(string $key): array
     {
         $stored = $this->settings()[$key] ?? true;
+
+        if ($key !== 'platforms_enabled' && BufferXPublisher::enabled()) {
+            if (is_bool($stored)) {
+                $stored = array_fill_keys(array_column(Platform::cases(), 'value'), $stored);
+            }
+            $stored[Platform::X->value] = false;
+        }
 
         if (is_bool($stored)) {
             return array_reduce(
